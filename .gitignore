@@ -1,0 +1,155 @@
+# gaffer-grid .gitignore
+# started this file at like 11pm and kept adding things every time something broke -- Ryo
+
+# ========================
+# Python garbage
+# ========================
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.Python
+*.egg
+*.egg-info/
+dist/
+build/
+eggs/
+parts/
+var/
+sdist/
+wheels/
+.installed.cfg
+lib/
+lib64/
+
+# venv hell
+venv/
+.venv/
+env/
+ENV/
+.env.local
+# NOT .env.example -- that one is supposed to be committed, Fatima kept deleting it
+
+# ========================
+# secrets & config
+# 절대 커밋하지 마세요 (seriously do not commit these)
+# ========================
+.env
+.env.*
+!.env.example
+config/local.py
+config/secrets.yml
+secrets/
+*.pem
+*.key
+*.p12
+credentials.json
+# the firebase json too, burned by this before CR-2291
+firebase_credentials*.json
+service_account*.json
+annealer_api_keys.json
+
+# ========================
+# node (yes we have a frontend, don't ask)
+# ========================
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+.npm/
+.yarn/
+dist/
+.next/
+.nuxt/
+# vite junk
+*.local
+
+# ========================
+# editors / IDEs
+# ========================
+.vscode/
+!.vscode/extensions.json
+.idea/
+*.swp
+*.swo
+*~
+.project
+.classpath
+*.sublime-workspace
+# Dmitri uses emacs for some reason, his backup files keep showing up
+\#*\#
+.\#*
+
+# ========================
+# macOS (you know who you are)
+# ========================
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+.AppleDouble
+.LSOverride
+# there were literally SIX of these in the repo last week. six.
+**/.DS_Store
+
+# ========================
+# gaffer-grid specific
+# ========================
+# kiln schedule exports -- these are huge and binary and nobody needs them in git
+exports/
+*.gfx
+*.kiln_cache
+annealer_logs/
+production_snapshots/
+hot_shop_data/
+schedules/drafts/
+
+# local DB
+*.sqlite
+*.sqlite3
+*.db
+gaffer_local.db
+
+# generated reports
+reports/generated/
+*.pdf
+# except sample reports for the demo -- TODO: figure out which ones those are (#441)
+
+# ========================
+# testing & coverage
+# ========================
+.coverage
+.coverage.*
+htmlcov/
+.pytest_cache/
+.tox/
+.nox/
+coverage.xml
+*.cover
+nosetests.xml
+test-output/
+
+# ========================
+# docker leftovers
+# ========================
+.docker/
+docker-compose.override.yml
+# пока не трогай это
+docker-compose.local.yml
+
+# ========================
+# misc
+# ========================
+*.log
+*.tmp
+*.bak
+*.orig
+.cache/
+tmp/
+temp/
+.temp/
+Thumbs.db
+# why does windows even make this file
+Desktop.ini
